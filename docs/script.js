@@ -17,9 +17,20 @@ filterBtns.forEach((btn) => {
 
 // Day / Night Theme Toggle
 const themeToggle = document.getElementById("themeToggle");
+
+function syncTrustpilotTheme(theme) {
+  const tpTheme = theme === "night" ? "dark" : "light";
+  const widgets = document.querySelectorAll(".trustpilot-widget");
+  widgets.forEach((w) => w.setAttribute("data-theme", tpTheme));
+  if (window.Trustpilot && typeof window.Trustpilot.loadFromElement === "function") {
+    widgets.forEach((w) => window.Trustpilot.loadFromElement(w, true));
+  }
+}
+
 const savedTheme = localStorage.getItem("portfolio-theme");
 if (savedTheme === "night" || savedTheme === "day") {
   document.documentElement.setAttribute("data-theme", savedTheme);
+  syncTrustpilotTheme(savedTheme);
 }
 
 themeToggle.addEventListener("click", () => {
@@ -27,6 +38,7 @@ themeToggle.addEventListener("click", () => {
   const next = current === "night" ? "day" : "night";
   document.documentElement.setAttribute("data-theme", next);
   localStorage.setItem("portfolio-theme", next);
+  syncTrustpilotTheme(next);
 });
 
 // Mobile Menu Toggle

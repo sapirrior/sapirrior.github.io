@@ -183,28 +183,6 @@ a {
   padding: 56px 0 36px;
 }
 
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background: var(--cartoon-paper);
-  border: 2.5px solid var(--cartoon-ink);
-  border-radius: 999px;
-  box-shadow: 3px 3px 0 var(--cartoon-ink);
-  font-size: 0.85rem;
-  font-weight: 700;
-  margin-bottom: 18px;
-}
-
-.pulse-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #10b981;
-  border: 2px solid var(--cartoon-ink);
-}
-
 .hero-title {
   font-size: clamp(2.1rem, 4.4vw, 3.5rem);
   line-height: 1.08;
@@ -443,7 +421,12 @@ a {
 }
 
 /* Services & Pricing */
-.services-grid,
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -472,6 +455,11 @@ a {
   font-size: 1.1rem;
 }
 
+.service-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
 .price-badge {
   align-self: flex-start;
   padding: 6px 14px;
@@ -492,6 +480,11 @@ a {
   justify-content: space-between;
   align-items: center;
   font-size: 0.9rem;
+}
+
+/* Reviews */
+.reviews-card {
+  padding: 28px;
 }
 
 /* FAQ */
